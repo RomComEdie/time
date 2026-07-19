@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Charlotte Clock</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Poppins:wght@300;400;500&family=Noto+Sans+JP:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #000;
+      }
+
+      /* ===========================
+VIDEO
+=========================== */
+
+      video {
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        z-index: -10;
+      }
+
+      /* ===========================
+OVERLAY
+=========================== */
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+
+        background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
+
+        backdrop-filter: blur(2px);
+
+        z-index: -9;
+      }
+
+      /* ===========================
+TOP LIGHT
+=========================== */
+
+      .top-light {
+        position: fixed;
+
+        top: -350px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 1200px;
+        height: 650px;
+
+        border-radius: 50%;
+
+        background: radial-gradient(
+          circle,
+          rgba(80, 180, 255, 0.45) 0%,
+          rgba(80, 180, 255, 0.2) 30%,
+          transparent 75%
+        );
+
+        filter: blur(120px);
+
+        animation: lightMove 8s ease-in-out infinite;
+
+        z-index: -8;
+      }
+
+      /* ===========================
+BOTTOM LIGHT
+=========================== */
+
+      .bottom-light {
+        position: fixed;
+
+        bottom: -350px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 1000px;
+        height: 600px;
+
+        border-radius: 50%;
+
+        background: radial-gradient(
+          circle,
+          rgba(110, 170, 255, 0.25),
+          transparent 75%
+        );
+
+        filter: blur(120px);
+
+        animation: lightMove2 8s ease-in-out infinite;
+
+        z-index: -8;
+      }
+
+      /* ===========================
+CENTER LIGHT
+=========================== */
+
+      .glow {
+        position: absolute;
+
+        width: 550px;
+        height: 550px;
+
+        border-radius: 50%;
+
+        background: radial-gradient(
+          circle,
+          rgba(120, 210, 255, 0.35),
+          rgba(120, 210, 255, 0.15),
+          transparent 75%
+        );
+
+        filter: blur(70px);
+
+        animation: pulse 5s ease infinite;
+
+        z-index: -1;
+      }
+
+      /* ===========================
+CONTENT
+=========================== */
+
+      .container {
+        position: absolute;
+
+        top: 42%;
+
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+
+        text-align: center;
+      }
+
+      /* ===========================
+NAME
+=========================== */
+
+      .jp {
+        font-family: "Noto Sans JP";
+
+        color: white;
+
+        font-size: 18px;
+
+        letter-spacing: 10px;
+
+        text-shadow:
+          0 0 10px #fff,
+          0 0 25px #66ccff,
+          0 0 45px #009dff;
+      }
+
+      .en {
+        margin-top: 6px;
+
+        color: rgba(255, 255, 255, 0.75);
+
+        font-family: Poppins;
+
+        letter-spacing: 6px;
+
+        font-size: 12px;
+      }
+
+      .line {
+        width: 120px;
+
+        height: 1px;
+
+        margin: 20px auto;
+
+        background: linear-gradient(90deg, transparent, white, transparent);
+      }
+
+      /* ===========================
+CLOCK
+=========================== */
+
+      .clock {
+        font-family: Orbitron;
+
+        font-size: 70px;
+
+        font-weight: 700;
+
+        color: white;
+
+        letter-spacing: 8px;
+
+        text-shadow:
+          0 0 5px #fff,
+          0 0 12px #b7e6ff,
+          0 0 25px #61c5ff,
+          0 0 50px #0099ff,
+          0 0 90px #0099ff;
+      }
+
+      /* ===========================
+DATE
+=========================== */
+
+      .date {
+        margin-top: 18px;
+
+        font-family: Poppins;
+
+        color: rgba(255, 255, 255, 0.75);
+
+        letter-spacing: 4px;
+
+        font-size: 13px;
+      }
+
+      .quote {
+        margin-top: 28px;
+
+        color: rgba(255, 255, 255, 0.45);
+
+        font-family: "Noto Sans JP";
+
+        font-size: 12px;
+
+        letter-spacing: 2px;
+      }
+
+      /* ===========================
+PARTICLES
+=========================== */
+
+      .particle {
+        position: absolute;
+
+        width: 3px;
+        height: 3px;
+
+        border-radius: 50%;
+
+        background: white;
+
+        box-shadow: 0 0 10px white;
+
+        animation: float linear infinite;
+      }
+
+      /* ===========================
+ANIMATION
+=========================== */
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+
+          opacity: 0.8;
+        }
+
+        50% {
+          transform: scale(1.2);
+
+          opacity: 1;
+        }
+      }
+
+      @keyframes lightMove {
+        50% {
+          transform: translateX(-50%) scale(1.15);
+        }
+      }
+
+      @keyframes lightMove2 {
+        50% {
+          transform: translateX(-50%) scale(0.9);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+
+          opacity: 0;
+        }
+
+        30% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-110vh);
+
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .clock {
+          font-size: 45px;
+        }
+
+        .jp {
+          font-size: 14px;
+        }
+
+        .en {
+          font-size: 10px;
+        }
+
+        .date {
+          font-size: 11px;
+        }
+
+        .quote {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <video autoplay muted loop playsinline>
+      <source src="wp.mp4" type="video/mp4" />
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="top-light"></div>
+
+    <div class="bottom-light"></div>
+
+    <div class="container">
+      <div class="glow"></div>
+
+      <div class="jp">シャーロット</div>
+
+      <div class="en">Charlotte</div>
+
+      <div class="line"></div>
+
+      <div class="clock" id="clock">00:00:00</div>
+
+      <div class="date" id="date"></div>
+
+      <div class="quote">時は止まらない。</div>
+    </div>
+
+    <script>
+      const clock = document.getElementById("clock");
+
+      const date = document.getElementById("date");
+
+      function updateClock() {
+        const now = new Date();
+
+        clock.innerHTML = now.toLocaleTimeString("en-GB", {
+          hour12: false,
+        });
+
+        date.innerHTML = now.toLocaleDateString("en-US", {
+          weekday: "long",
+
+          year: "numeric",
+
+          month: "long",
+
+          day: "numeric",
+        });
+      }
+
+      setInterval(updateClock, 1000);
+
+      updateClock();
+
+      /* PARTICLES */
+
+      for (let i = 0; i < 80; i++) {
+        let p = document.createElement("div");
+
+        p.className = "particle";
+
+        p.style.left = Math.random() * 100 + "vw";
+
+        p.style.bottom = "-20px";
+
+        p.style.animationDuration = 8 + Math.random() * 10 + "s";
+
+        p.style.animationDelay = Math.random() * 8 + "s";
+
+        p.style.opacity = Math.random();
+
+        document.body.appendChild(p);
+      }
+    </script>
+  </body>
+</html>
